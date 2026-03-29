@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service+ — Nos Services | Création Digitale Côte d'Ivoire</title>
+  <meta name="description" content="Découvrez tous nos services : création de logo, site web, montage vidéo, e-commerce, et plus. Service+ votre agence digitale premium à Abidjan.">
+  <meta name="keywords" content="services digitaux abidjan, création logo côte d'ivoire, site web abidjan, montage vidéo, agence web ivoirienne">
+  <meta name="author" content="Service+">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="fr">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://serviceplus.ci/services.html">
+  <meta property="og:title" content="Service+ — Nos Services | Création Digitale Côte d'Ivoire">
+  <meta property="og:description" content="Découvrez tous nos services : création de logo, site web, montage vidéo, e-commerce. Votre agence digitale premium à Abidjan.">
+  <meta property="og:image" content="https://serviceplus.ci/LOGO.png">
+  <meta property="og:locale" content="fr_CI">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://serviceplus.ci/services.html">
+  <meta property="twitter:title" content="Service+ — Nos Services | Création Digitale Côte d'Ivoire">
+  <meta property="twitter:description" content="Découvrez tous nos services : création de logo, site web, montage vidéo, e-commerce. Votre agence digitale premium à Abidjan.">
+  <meta property="twitter:image" content="https://serviceplus.ci/LOGO.png">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://serviceplus.ci/services.html">
+  
+  <!-- DNS Prefetch -->
+  <link rel="dns-prefetch" href="//fonts.googleapis.com">
+  <link rel="dns-prefetch" href="//fonts.gstatic.com">
+  
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="LOGO.png">
+  <style>
+    /* ── SERVICES PAGE ENHANCED ── */
+    .services-detail { padding: 100px 0; background: var(--ivory); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+    @media(max-width:768px){ .services-grid { grid-template-columns: 1fr; } }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 24px 60px rgba(201,168,76,0.18), 0 8px 24px rgba(0,0,0,0.08);
+      border-color: rgba(201,168,76,0.35);
+    }
+
+    /* Top accent bar */
+    .card-top-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover .card-top-bar { transform: scaleX(1); }
+
+    .card-body {
+      padding: 2rem 2rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-icon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-icon-bg {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold-pale), rgba(201,168,76,0.12));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      transition: all 0.3s ease;
+    }
+    .service-card:hover .card-icon-bg {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .card-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.8rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--gold-pale), rgba(201,168,76,0.15));
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.3);
+    }
+    .card-badge.popular {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--midnight);
+      border-color: transparent;
+    }
+
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .service-card > .card-body > p {
+      color: var(--text-mid);
+      font-size: 0.9rem;
+      line-height: 1.75;
+      margin-bottom: 1.4rem;
+      flex: 1;
+    }
+
+    .card-features {
+      list-style: none;
+      margin-bottom: 1.5rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      padding-top: 1.2rem;
+    }
+    .card-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.42rem 0;
+      font-size: 0.855rem;
+      color: var(--text-mid);
+    }
+    .card-features li::before {
+      content: '';
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-pale), rgba(201,168,76,0.2));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 10px;
+    }
+
+    /* Price + CTA footer */
+    .card-footer {
+      padding: 1.25rem 2rem 1.75rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .price-block { flex: 1; }
+    .price-from {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-light);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+    .price-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .price-unit {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      margin-left: 3px;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+      background: linear-gradient(135deg, #2de874, #25D366);
+    }
+    .btn-whatsapp svg {
+      width: 16px; height: 16px;
+      fill: #fff;
+      flex-shrink: 0;
+    }
+
+    /* Featured card */
+    .service-card.featured {
+      border-color: rgba(201,168,76,0.4);
+      background: linear-gradient(160deg, var(--white) 70%, rgba(201,168,76,0.04) 100%);
+    }
+    .service-card.featured .card-top-bar {
+      transform: scaleX(1);
+    }
+
+    /* Category filters */
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+      justify-content: center;
+    }
+    .filter-btn {
+      padding: 0.55rem 1.4rem;
+      border-radius: 30px;
+      border: 1px solid rgba(0,0,0,0.1);
+      background: var(--white);
+      color: var(--text-mid);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--midnight);
+      color: var(--gold-light);
+      border-color: transparent;
+    }
+
+    /* Process section (dark) */
+    .process { padding: 100px 0; background: var(--midnight); }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+      margin-top: 4rem;
+    }
+    @media(max-width:900px){ .process-steps { grid-template-columns: repeat(2,1fr); gap: 2.5rem; } }
+    @media(max-width:500px){ .process-steps { grid-template-columns: 1fr; gap: 2rem; } }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px; left: 12.5%; right: 12.5%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    }
+    @media(max-width:900px){ .process-steps::before { display: none; } }
+
+    .step { text-align: center; padding: 0 1.5rem; position: relative; }
+    .step-number {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--charcoal);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--gold-light);
+      position: relative; z-index: 2;
+    }
+    .step h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--white); margin-bottom: 0.75rem;
+    }
+    .step p { font-size: 0.875rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+    /* CTA */
+    .cta-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--gold) 0%, #B8962E 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20h40M20 0v40' stroke='rgba(0,0,0,0.05)' stroke-width='1'/%3E%3C/svg%3E");
+    }
+    .cta-section .container { position: relative; z-index: 2; }
+    .cta-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem,4vw,3rem); color: var(--midnight);
+      margin-bottom: 1rem; font-weight: 700;
+    }
+    .cta-section p { font-size: 1.05rem; color: rgba(10,10,15,0.65); margin-bottom: 2.5rem; }
+
+    .btn-cta-dark {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 44px;
+      background: var(--midnight); color: var(--white);
+      border: none; border-radius: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-cta-dark:hover {
+      background: var(--charcoal);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .btn-cta-wa {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 44px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: var(--white);
+      border: none; border-radius: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      transition: all 0.3s ease;
+      margin-left: 1rem;
+    }
+    .btn-cta-wa:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(37,211,102,0.4);
+    }
+    .cta-buttons-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* WA ICON SVG inline */
+    .wa-svg { width:18px; height:18px; fill:currentColor; flex-shrink:0; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo"><a href="index.html"><img src="LOGO.png" alt="Service+ Logo" class="logo-img"></a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
+      </ul>
+      <div class="menu-toggle"><span></span><span></span><span></span></div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="page-header-bg"></div>
+      <div class="container">
+        <span class="section-label" style="color:var(--gold);margin-bottom:1rem;display:block;">Ce que nous proposons</span>
+        <div class="gold-divider" style="margin-bottom:1.5rem"><div class="diamond"></div></div>
+        <h2>Nos Services</h2>
+        <p>Des prestations premium, livrées avec excellence. Commandez directement via WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- SERVICES GRID -->
+    <section class="services-detail">
+      <div class="container">
+
+        <!-- Filter bar -->
+        <div class="filter-bar reveal">
+          <button class="filter-btn active" data-filter="all">Tous</button>
+          <button class="filter-btn" data-filter="design">Design & Branding</button>
+          <button class="filter-btn" data-filter="digital">Digital</button>
+          <button class="filter-btn" data-filter="business">Business</button>
+          <button class="filter-btn" data-filter="extra">Extras</button>
+        </div>
+
+        <div class="services-grid">
+
+          <!-- 1. Logo -->
+          <div class="service-card featured reveal" data-category="design">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🎨</div>
+                <span class="card-badge popular">⭐ Populaire</span>
+              </div>
+              <h3>Création de Logo</h3>
+              <p>Un logo professionnel, unique et mémorable qui reflète parfaitement l'identité et les valeurs de votre entreprise.</p>
+              <ul class="card-features">
+                <li>3 propositions créatives initiales</li>
+                <li>Révisions illimitées jusqu'à validation</li>
+                <li>Fichiers HD — PNG, SVG, PDF, AI</li>
+                <li>Versions couleur, N&B & fond transparent</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">25 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20le%20service%20%3A%20%2A%C3%89LABORATION%20DE%20LOGO%2A%0APrix%20%3A%2025%20000%20FCFA%0A%0APourriez-vous%20me%20donner%20plus%20de%20d%C3%A9tails%20%3F%20Merci%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 2. Marque -->
+          <div class="service-card reveal" data-category="design">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🏢</div>
+                <span class="card-badge">Premium</span>
+              </div>
+              <h3>Création de Marque</h3>
+              <p>Une identité visuelle complète et cohérente qui forge une image forte et professionnelle pour votre entreprise.</p>
+              <ul class="card-features">
+                <li>Logo + variantes complètes</li>
+                <li>Charte graphique détaillée</li>
+                <li>Palette couleurs & typographies</li>
+                <li>Supports de communication (carte, entête...)</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">75 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2ACr%C3%A9ation%20de%20Marque%20Compl%C3%A8te%2A%0APrix%20%3A%2075%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20des%20d%C3%A9tails%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 3. Site Web -->
+          <div class="service-card featured reveal" data-category="digital">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">💻</div>
+                <span class="card-badge popular">⭐ Populaire</span>
+              </div>
+              <h3>Création de Site Web</h3>
+              <p>Un site web professionnel, rapide et responsive qui représente votre entreprise 24h/24 et génère des clients.</p>
+              <ul class="card-features">
+                <li>Design sur mesure & moderne</li>
+                <li>100% compatible mobile & tablette</li>
+                <li>Optimisation SEO incluse</li>
+                <li>Hébergement 1 an offert</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">150 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2ACr%C3%A9ation%20de%20Site%20Web%2A%0APrix%20%3A%20150%20000%20FCFA%0A%0APourriez-vous%20me%20contacter%20pour%20discuter%20de%20mon%20projet%20%3F%20Merci%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 4. Campagne -->
+          <div class="service-card reveal" data-category="digital">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">📢</div>
+                <span class="card-badge">Marketing</span>
+              </div>
+              <h3>Campagne Publicitaire</h3>
+              <p>Une stratégie marketing complète et ciblée pour booster votre visibilité et attirer de nouveaux clients.</p>
+              <ul class="card-features">
+                <li>Analyse de marché & ciblage</li>
+                <li>Création de visuels & contenus</li>
+                <li>Gestion des publications</li>
+                <li>Rapport de performances mensuel</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">100 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2ACampagne%20Publicitaire%2A%0APrix%20%3A%20100%20000%20FCFA%0A%0APouvez-vous%20me%20contacter%20pour%20pr%C3%A9ciser%20mes%20besoins%20%3F" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 5. Montage -->
+          <div class="service-card reveal" data-category="digital">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🎬</div>
+                <span class="card-badge">Vidéo</span>
+              </div>
+              <h3>Montage Vidéo</h3>
+              <p>Un montage professionnel pour vos vidéos promotionnelles, Reels, YouTube ou tout autre format.</p>
+              <ul class="card-features">
+                <li>Montage & effets visuels pro</li>
+                <li>Habillage sonore & musique</li>
+                <li>Sous-titres & animations de texte</li>
+                <li>Export multi-formats (Reels, YT, Stories)</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">50 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2AMontage%20Vid%C3%A9o%20Professionnel%2A%0APrix%20%3A%2050%20000%20FCFA%0A%0AM%C3%A9%20contacter%20pour%20discuter%20de%20mon%20projet%20vid%C3%A9o.%20Merci%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 6. CV -->
+          <div class="service-card reveal" data-category="business">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">📄</div>
+                <span class="card-badge">Carrière</span>
+              </div>
+              <h3>Création de CV</h3>
+              <p>Un CV moderne, percutant et optimisé pour vous démarquer lors de vos candidatures et décrocher votre poste idéal.</p>
+              <ul class="card-features">
+                <li>Design professionnel sur mesure</li>
+                <li>Optimisation pour systèmes ATS</li>
+                <li>Lettre de motivation incluse</li>
+                <li>Livraison PDF & Word éditables</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">15 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2ACr%C3%A9ation%20de%20CV%20Professionnel%2A%0APrix%20%3A%2015%20000%20FCFA%0A%0APourriez-vous%20me%20contacter%20pour%20d%C3%A9marrer%20%3F%20Merci%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 7. Import Export -->
+          <div class="service-card reveal" data-category="business">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🌍</div>
+                <span class="card-badge">International</span>
+              </div>
+              <h3>Import & Export</h3>
+              <p>Un accompagnement complet pour sécuriser et optimiser vos opérations de commerce international.</p>
+              <ul class="card-features">
+                <li>Recherche & vérification fournisseurs</li>
+                <li>Gestion logistique & transport</li>
+                <li>Documentation douanière complète</li>
+                <li>Suivi expédition en temps réel</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">200 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20des%20informations%20sur%20%3A%20%2AImport%20%26%20Export%2A%0APrix%20%3A%20d%C3%A8s%20200%20000%20FCFA%0A%0APouvez-vous%20me%20contacter%20%3F%20Merci%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 8. E-commerce -->
+          <div class="service-card featured reveal" data-category="digital">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🛒</div>
+                <span class="card-badge popular">⭐ Populaire</span>
+              </div>
+              <h3>Boutique E-Commerce</h3>
+              <p>Une boutique en ligne complète et performante pour vendre vos produits partout dans le monde, 24h/24.</p>
+              <ul class="card-features">
+                <li>Plateforme e-commerce sur mesure</li>
+                <li>Paiement en ligne sécurisé (Orange Money...)</li>
+                <li>Gestion des stocks & commandes</li>
+                <li>Formation à l'administration incluse</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">250 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2ABoutique%20E-Commerce%2A%0APrix%20%3A%20250%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20de%20mon%20projet%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 9. Abonnements -->
+          <div class="service-card reveal" data-category="extra">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🎵</div>
+                <span class="card-badge">Abonnements</span>
+              </div>
+              <h3>Abonnements Premium</h3>
+              <p>Netflix, Spotify, Disney+, Canva Pro et bien d'autres plateformes premium à prix réduit.</p>
+              <ul class="card-features">
+                <li>Netflix Premium (4K)</li>
+                <li>Spotify Premium</li>
+                <li>Disney+ / Canal+</li>
+                <li>Canva Pro & outils créatifs</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">De</span>
+                <span class="price-amount">5 000<span class="price-unit">FCFA/mois</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20un%20%2AAbonnement%20Premium%2A%0A(Netflix%20%2F%20Spotify%20%2F%20Canva%20Pro...)%0A%0AQuel%20est%20le%20tarif%20actuellement%20%3F%20Merci%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 10. Compte monétisé -->
+          <div class="service-card reveal" data-category="extra">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">💰</div>
+                <span class="card-badge">Finance</span>
+              </div>
+              <h3>Compte Monétisé</h3>
+              <p>Création de compte bancaire professionnel pour recevoir des paiements internationaux en toute sécurité.</p>
+              <ul class="card-features">
+                <li>Compte professionnel vérifié</li>
+                <li>Validation KYC complète</li>
+                <li>Accès paiements internationaux</li>
+                <li>PayPal, Stripe, Wave & plus</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">30 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2ACr%C3%A9ation%20de%20Compte%20Monetis%C3%A9%2A%0APrix%20%3A%2030%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20d%C3%A9marrer%20le%20processus%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 11. Formation Digitale -->
+          <div class="service-card reveal" data-category="business">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🎓</div>
+                <span class="card-badge">Formation</span>
+              </div>
+              <h3>Formation Digitale</h3>
+              <p>Formations personnalisées pour maîtriser les outils digitaux et développer vos compétences professionnelles.</p>
+              <ul class="card-features">
+                <li>Formation sur mesure (présentiel/visio)</li>
+                <li>Support pédagogique complet</li>
+                <li>Certification à la fin</li>
+                <li>Suivi post-formation 3 mois</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">35 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2AFormation%20Digitale%2A%0APrix%20%3A%2035%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20des%20formations%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 12. Community Management -->
+          <div class="service-card reveal" data-category="digital">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">📱</div>
+                <span class="card-badge">Social</span>
+              </div>
+              <h3>Community Management</h3>
+              <p>Gestion complète de vos réseaux sociaux pour développer votre communauté et augmenter votre engagement.</p>
+              <ul class="card-features">
+                <li>Création de contenu quotidien</li>
+                <li>Gestion des commentaires & messages</li>
+                <li>Stratégie de croissance</li>
+                <li>Rapport de performance mensuel</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">80 000<span class="price-unit">FCFA/mois</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2ACommunity%20Management%2A%0APrix%20%3A%2080%20000%20FCFA%2Fmois%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20du%20package%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 13. Photographie Professionnelle -->
+          <div class="service-card reveal" data-category="design">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">📸</div>
+                <span class="card-badge">Photo</span>
+              </div>
+              <h3>Photographie Professionnelle</h3>
+              <p>Shots photos de haute qualité pour vos produits, événements ou portraits professionnels.</p>
+              <ul class="card-features">
+                <li>Session photo sur mesure</li>
+                <li>Retouche professionnelle</li>
+                <li>Livraison HD + web</li>
+                <li>Droits d'utilisation complets</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">45 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2APhotographie%20Professionnelle%2A%0APrix%20%3A%2045%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20du%20projet%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 14. Rédaction Web -->
+          <div class="service-card reveal" data-category="digital">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">✍️</div>
+                <span class="card-badge">Contenu</span>
+              </div>
+              <h3>Rédaction Web SEO</h3>
+              <p>Contenus web optimisés pour le référencement et l'engagement de votre audience.</p>
+              <ul class="card-features">
+                <li>Articles de blog optimisés SEO</li>
+                <li>Descriptions produits attractives</li>
+                <li>Pages de vente persuasives</li>
+                <li>Recherche de mots-clés incluse</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">20 000<span class="price-unit">FCFA/article</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2AR%C3%A9daction%20Web%20SEO%2A%0APrix%20%3A%2020%20000%20FCFA%2Farticle%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20des%20contenus%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 15. Infographie -->
+          <div class="service-card reveal" data-category="design">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">📊</div>
+                <span class="card-badge">Design</span>
+              </div>
+              <h3>Infographie & Data Viz</h3>
+              <p>Transformez vos données en visuels percutants et faciles à comprendre.</p>
+              <ul class="card-features">
+                <li>Infographies personnalisées</li>
+                <li>Graphiques et diagrammes</li>
+                <li>Rapports visuels interactifs</li>
+                <li>Format print & web</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">40 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2AInfographie%20%26%20Data%20Viz%2A%0APrix%20%3A%2040%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20des%20donn%C3%A9es%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 16. Maintenance Site Web -->
+          <div class="service-card reveal" data-category="digital">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🔧</div>
+                <span class="card-badge">Support</span>
+              </div>
+              <h3>Maintenance Site Web</h3>
+              <p>Maintenance continue et support technique pour garder votre site performant et sécurisé.</p>
+              <ul class="card-features">
+                <li>Mises à jour régulières</li>
+                <li>Sauvegardes automatiques</li>
+                <li>Surveillance sécurité 24/7</li>
+                <li>Support technique prioritaire</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">25 000<span class="price-unit">FCFA/mois</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2AMaintenance%20Site%20Web%2A%0APrix%20%3A%2025%20000%20FCFA%2Fmois%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20du%20contrat%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 17. Branding Audio -->
+          <div class="service-card reveal" data-category="design">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🎵</div>
+                <span class="card-badge">Audio</span>
+              </div>
+              <h3>Branding Audio</h3>
+              <p>Création d'identité sonore personnalisée : jingles, sound logos, et musiques de marque.</p>
+              <ul class="card-features">
+                <li>Sound logo unique</li>
+                <li>Jingle 30-60 secondes</li>
+                <li>Musique d'ambiance marque</li>
+                <li>Formats tous médias</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">60 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2ABranding%20Audio%2A%0APrix%20%3A%2060%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20du%20projet%20audio%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 18. Packaging Design -->
+          <div class="service-card reveal" data-category="design">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">📦</div>
+                <span class="card-badge">Packaging</span>
+              </div>
+              <h3>Design Packaging</h3>
+              <p>Création de packaging attractif et fonctionnel pour mettre en valeur vos produits.</p>
+              <ul class="card-features">
+                <li>Concept créatif unique</li>
+                <li>Maquette 3D réaliste</li>
+                <li>Fichiers d'impression prêts</li>
+                <li>Variantes multi-formats</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">55 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2ADesign%20Packaging%2A%0APrix%20%3A%2055%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20du%20packaging%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 19. Stratégie Digitale -->
+          <div class="service-card featured reveal" data-category="business">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🚀</div>
+                <span class="card-badge popular">⭐ Populaire</span>
+              </div>
+              <h3>Stratégie Digitale</h3>
+              <p>Plan stratégique complet pour transformer votre présence en ligne et atteindre vos objectifs business.</p>
+              <ul class="card-features">
+                <li>Audit digital complet</li>
+                <li>Stratégie sur mesure 12 mois</li>
+                <li>KPIs et tableaux de bord</li>
+                <li>Accompagnement trimestriel</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">180 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2AStrat%C3%A9gie%20Digitale%2A%0APrix%20%3A%20180%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20de%20la%20strat%C3%A9gie%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 20. Application Mobile -->
+          <div class="service-card reveal" data-category="digital">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">📱</div>
+                <span class="card-badge">Mobile</span>
+              </div>
+              <h3>Application Mobile</h3>
+              <p>Développement d'application mobile native ou progressive pour iOS et Android.</p>
+              <ul class="card-features">
+                <li>Application iOS & Android</li>
+                <li>Design UI/UX moderne</li>
+                <li>Intégration API & backend</li>
+                <li>Mise en store & maintenance</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">300 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2AApplication%20Mobile%2A%0APrix%20%3A%20300%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20de%20l'app%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 21. Optimisation SEO -->
+          <div class="service-card reveal" data-category="digital">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🔍</div>
+                <span class="card-badge">SEO</span>
+              </div>
+              <h3>Optimisation SEO</h3>
+              <p>Optimisation complète de votre site pour un meilleur référencement sur Google et autres moteurs.</p>
+              <ul class="card-features">
+                <li>Audit SEO technique complet</li>
+                <li>Optimisation on-page</li>
+                <li>Stratégie de mots-clés</li>
+                <li>Suivi et rapports mensuels</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">90 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2AOptimisation%20SEO%2A%0APrix%20%3A%2090%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20du%20SEO%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 22. Design Présentation -->
+          <div class="service-card reveal" data-category="design">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">📽️</div>
+                <span class="card-badge">Présentation</span>
+              </div>
+              <h3>Design Présentation</h3>
+              <p>Création de présentations professionnelles et impactantes pour vos réunions et conférences.</p>
+              <ul class="card-features">
+                <li>Design visuel percutant</li>
+                <li>Infographies intégrées</li>
+                <li>Animations et transitions</li>
+                <li>Support orateur inclus</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">30 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2ADesign%20Pr%C3%A9sentation%2A%0APrix%20%3A%2030%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20de%20la%20pr%C3%A9sentation%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 23. Consulting IT -->
+          <div class="service-card reveal" data-category="business">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">💼</div>
+                <span class="card-badge">Consulting</span>
+              </div>
+              <h3>Consulting IT</h3>
+              <p>Conseil expert pour optimiser votre infrastructure IT et digitaliser vos processus.</p>
+              <ul class="card-features">
+                <li>Audit infrastructure complète</li>
+                <li>Recommandations stratégiques</li>
+                <li>Accompagnement transformation</li>
+                <li>Formation équipes internes</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">120 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2AConsulting%20IT%2A%0APrix%20%3A%20120%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20du%20consulting%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 24. Marketing Automation -->
+          <div class="service-card reveal" data-category="digital">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🤖</div>
+                <span class="card-badge">Automation</span>
+              </div>
+              <h3>Marketing Automation</h3>
+              <p>Mise en place de scénarios automatisés pour optimiser votre marketing et conversion.</p>
+              <ul class="card-features">
+                <li>Emails automatisés personnalisés</li>
+                <li>Scoring leads intelligent</li>
+                <li>Campagnes nurturing</li>
+                <li>Intégration CRM</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">95 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2AMarketing%20Automation%2A%0APrix%20%3A%2095%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20de%20l'automation%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 25. Vente Formation -->
+          <div class="service-card reveal" data-category="extra">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🎓</div>
+                <span class="card-badge">Éducation</span>
+              </div>
+              <h3>Vente Formation en Ligne</h3>
+              <p>Accès à nos formations premium en marketing, design et développement web.</p>
+              <ul class="card-features">
+                <li>Vidéos HD et téléchargeables</li>
+                <li>Exercices pratiques corrigés</li>
+                <li>Certification finale</li>
+                <li>Accès à vie aux mises à jour</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">25 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20acheter%20%3A%20%2AFormation%20en%20Ligne%2A%0APrix%20%3A%2025%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20acc%C3%A9der%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 26. Design UI/UX -->
+          <div class="service-card featured reveal" data-category="design">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🎨</div>
+                <span class="card-badge popular">⭐ Populaire</span>
+              </div>
+              <h3>Design UI/UX</h3>
+              <p>Design d'interfaces utilisateur exceptionnelles avec une expérience utilisateur optimale.</p>
+              <ul class="card-features">
+                <li>Recherche utilisateurs complète</li>
+                <li>Wireframes et prototypes</li>
+                <li>Design system cohérent</li>
+                <li>Tests utilisateurs inclus</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">110 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2ADesign%20UI%2FUX%2A%0APrix%20%3A%20110%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20du%20design%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 27. Gestion de Projet -->
+          <div class="service-card reveal" data-category="business">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">📋</div>
+                <span class="card-badge">Management</span>
+              </div>
+              <h3>Gestion de Projet</h3>
+              <p>Coordination complète de vos projets digitaux du début à la fin, garantissant réussite et respect des délais.</p>
+              <ul class="card-features">
+                <li>Planification détaillée</li>
+                <li>Coordination équipes</li>
+                <li>Suivi budget et délais</li>
+                <li>Rapports réguliers</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">85 000<span class="price-unit">FCFA/projet</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2AGestion%20de%20Projet%2A%0APrix%20%3A%2085%20000%20FCFA%2Fprojet%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20du%20projet%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 28. Business Plan -->
+          <div class="service-card reveal" data-category="business">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">📊</div>
+                <span class="card-badge">Business</span>
+              </div>
+              <h3>Business Plan</h3>
+              <p>Élaboration de business plans complets et professionnels pour vos projets entrepreneuriaux.</p>
+              <ul class="card-features">
+                <li>Étude de marché détaillée</li>
+                <li>Projections financières 3 ans</li>
+                <li>Stratégie commerciale</li>
+                <li>Présentation investisseurs</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">130 000<span class="price-unit">FCFA</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2ABusiness%20Plan%2A%0APrix%20%3A%20130%20000%20FCFA%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20du%20projet%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 29. Traduction Professionnelle -->
+          <div class="service-card reveal" data-category="extra">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🌐</div>
+                <span class="card-badge">Langues</span>
+              </div>
+              <h3>Traduction Professionnelle</h3>
+              <p>Services de traduction de qualité pour vos documents, sites web et contenus marketing.</p>
+              <ul class="card-features">
+                <li>Traducteurs natifs certifiés</li>
+                <li>20+ langues disponibles</li>
+                <li>Revision et adaptation culturelle</li>
+                <li>Livraison rapide garantie</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">1 500<span class="price-unit">FCFA/page</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2ATraduction%20Professionnelle%2A%0APrix%20%3A%201%20500%20FCFA%2Fpage%0A%0AMerci%20de%20me%20contacter%20pour%20discuter%20du%20document%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+          <!-- 30. Coaching Entrepreneur -->
+          <div class="service-card reveal" data-category="business">
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <div class="card-icon-row">
+                <div class="card-icon-bg">🎯</div>
+                <span class="card-badge">Coaching</span>
+              </div>
+              <h3>Coaching Entrepreneur</h3>
+              <p>Accompagnement personnalisé pour lancer et développer votre activité avec succès.</p>
+              <ul class="card-features">
+                <li>Sessions 1-1 hebdomadaires</li>
+                <li>Stratégie de croissance</li>
+                <li>Mise en relation réseau</li>
+                <li>Suivi 6 mois minimum</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span class="price-from">À partir de</span>
+                <span class="price-amount">150 000<span class="price-unit">FCFA/mois</span></span>
+              </div>
+              <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJe%20souhaite%20commander%20%3A%20%2ACoaching%20Entrepreneur%2A%0APrix%20%3A%20150%20000%20FCFA%2Fmois%0A%0AMerci%20de%20me%20contacter%20pour%20d%C3%A9marrer%20le%20coaching%20!" 
+                 target="_blank" class="btn-whatsapp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+
+        </div><!-- /services-grid -->
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label" style="color:var(--gold)">Comment ça marche</span>
+          <div class="gold-divider"><div class="diamond"></div></div>
+          <h3 style="color:var(--white)">En 4 Étapes Simples</h3>
+          <p style="color:rgba(255,255,255,0.45)">De votre demande à la livraison, un processus fluide et transparent.</p>
+        </div>
+        <div class="process-steps">
+          <div class="step reveal">
+            <div class="step-number">01</div>
+            <h4>Vous commandez</h4>
+            <p>Cliquez sur "Commander" sur le service souhaité. WhatsApp s'ouvre avec un message pré-rempli.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-number">02</div>
+            <h4>On discute</h4>
+            <p>Notre équipe vous répond rapidement pour préciser vos besoins et établir un devis personnalisé.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-number">03</div>
+            <h4>On réalise</h4>
+            <p>Après validation et acompte, nous mettons en œuvre votre projet avec rigueur et créativité.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-number">04</div>
+            <h4>Livraison</h4>
+            <p>Vous recevez votre livrable dans les délais convenus. Satisfaction garantie ou révisions offertes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <h3>Une question avant de commander ?</h3>
+        <p>Notre équipe est disponible 7j/7 pour vous accompagner. Écrivez-nous directement sur WhatsApp.</p>
+        <div class="cta-buttons-row">
+          <a href="https://wa.me/2250151288805?text=Bonjour%20Service%2B%20%F0%9F%91%8B%0A%0AJ'ai%20une%20question%20sur%20vos%20services.%20Pouvez-vous%20m'aider%20%3F" 
+             target="_blank" class="btn-cta-wa">
+            <svg style="width:20px;height:20px;fill:white;flex-shrink:0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.122 1.535 5.853L.057 23.557a.75.75 0 0 0 .916.916l5.704-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.512-5.228-1.404l-.374-.22-3.881 1.006 1.025-3.766-.242-.387A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Nous contacter sur WhatsApp
+          </a>
+          <a href="contact.html" class="btn-cta-dark">Formulaire de contact</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand"><h4>Service+</h4><p>Votre partenaire de confiance pour des services digitaux et créatifs d'excellence en Côte d'Ivoire.</p></div>
+        <div class="footer-section"><h5>Navigation</h5><ul><li><a href="index.html">Accueil</a></li><li><a href="services.html">Services</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-section"><h5>Services</h5><ul><li><a href="services.html">Création de Logo</a></li><li><a href="services.html">Site Web</a></li><li><a href="services.html">Montage Vidéo</a></li><li><a href="services.html">E-Commerce</a></li></ul></div>
+        <div class="footer-section"><h5>Légal</h5><ul><li><a href="mentions-legales.html">Mentions Légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="cgu.html">CGU</a></li></ul></div>
+        <div class="footer-section"><h5>Contact</h5><address><a href="mailto:contact@serviceplus.com">contact@serviceplus.com</a><br><a href="https://wa.me/2250151288805" target="_blank">WhatsApp : +225 01 51 28 88 05</a><br>Abidjan, Côte d'Ivoire</address></div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Service+. Tous droits réservés.</p>
+        <div class="footer-socials">
+          <a href="https://wa.me/2250151288805" target="_blank" class="social-icon" title="WhatsApp">📱</a>
+          <a href="#" class="social-icon" title="Instagram">📸</a>
+          <a href="#" class="social-icon" title="LinkedIn">💼</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Filter functionality
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.service-card[data-category]');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+            card.style.animation = 'fadeUp 0.4s ease forwards';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
